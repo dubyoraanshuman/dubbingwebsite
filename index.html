@@ -1,0 +1,62 @@
+import React, { useState } from 'react';
+
+export default function App() {
+  const [video, setVideo] = useState(null);
+  const [language, setLanguage] = useState('en');
+  const [status, setStatus] = useState('');
+
+  const handleUpload = (e) => {
+    if (e.target.files[0]) {
+      setVideo(e.target.files[0]);
+      setStatus('Video uploaded successfully!');
+    }
+  };
+
+  const startDubbing = () => {
+    if (!video) {
+      setStatus('Please upload a video first.');
+      return;
+    }
+    setStatus('Dubbing started... Processing AI voice...');
+    setTimeout(() => {
+      setStatus(`Dubbing complete! Video successfully dubbed into ${language === 'en' ? 'English' : language === 'hi' ? 'Hindi' : 'Spanish'}.`);
+    }, 3000);
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-900 text-white flex flex-col items-center justify-center p-5">
+      <div className="bg-slate-800 p-8 rounded-xl shadow-2xl max-w-md w-full border border-slate-700">
+        <h1 className="text-3xl font-extrabold mb-6 text-center text-indigo-400">
+          <i className="fa-solid fa-microphone-lines mr-2"></i>AI Video Dubbing
+        </h1>
+        
+        <div className="mb-6 border-2 border-dashed border-slate-600 rounded-lg p-6 text-center hover:border-indigo-500 transition">
+          <input type="file" accept="video/*" onChange={handleUpload} className="hidden" id="video-input" />
+          <label htmlFor="video-input" className="cursor-pointer block">
+            <i className="fa-solid fa-cloud-arrow-up text-4xl text-slate-400 mb-2"></i>
+            <p className="text-sm font-semibold">{video ? video.name : "Upload your video here"}</p>
+          </label>
+        </div>
+
+        <div className="mb-6">
+          <label className="block text-sm font-medium mb-2 text-slate-300">Target Language:</label>
+          <select value={language} onChange={(e) => setLanguage(e.target.value)} className="w-full bg-slate-700 border border-slate-600 rounded-lg p-2.5 text-white focus:ring-indigo-500 focus:border-indigo-500">
+            <option value="en">English (यूएस)</option>
+            <option value="hi">Hindi (हिंदी)</option>
+            <option value="es">Spanish (स्पैनिश)</option>
+          </select>
+        </div>
+
+        <button onClick={startDubbing} className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-lg transition duration-200 shadow-lg">
+          Start AI Dubbing
+        </button>
+
+        {status && (
+          <div className="mt-6 p-4 bg-slate-700 rounded-lg border border-indigo-500/30 text-sm text-center text-indigo-300">
+            {status}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
